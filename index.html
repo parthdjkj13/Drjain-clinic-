@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dr. Jain’s Clinic – Appointment Manager</title>
+<meta name="claude:search" content="Owner dashboard for a clinic to manage paid appointments and patient records. Lists patients with date, time, fee and payment status, with filters, search, add, edit, reschedule, complete, cancel and refund actions plus revenue stats. Resembles a booking or clinic scheduling admin panel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c8102e">
+<link rel="apple-touch-icon" id="appicon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--tx:#2a1215;--mu:#7a5a5e;--bd:#f0d5d8;--ac:#c8102e;--acx:#fff;--ok:#15803d;--okb:#dcfce7;--wa:#b45309;--wab:#fef3c7;--er:#b91c1c;--erb:#fee2e2;--in:#5b3a3f;--inb:#f6eaec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}.sub{color:var(--mu);font-size:13px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--bd);background:var(--card);padding:8px 12px;border-radius:9px;cursor:pointer}
+.btn.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.btn.d{color:var(--er)}.btn.s{padding:5px 9px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.st b{display:block;font-size:20px}.st span{color:var(--mu);font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg{display:flex;border:1px solid var(--bd);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:8px 11px;cursor:pointer;color:var(--mu)}
+.seg button.on{background:var(--ac);color:var(--acx);font-weight:600}
+input,select,textarea{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;width:100%}
+.bar input[type=search]{flex:1;min-width:150px;width:auto}.bar select{width:auto}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.nm{font-weight:600}.mt{color:var(--mu);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;font-weight:600}
+.paid,.completed{background:var(--okb);color:var(--ok)}.pending,.booked{background:var(--inb);color:var(--in)}
+.pending.pay{background:var(--wab);color:var(--wa)}.refunded,.cancelled,.noshow{background:var(--erb);color:var(--er)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.amt{font-weight:700;white-space:nowrap}
+.empty{text-align:center;color:var(--mu);padding:30px 10px}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);width:min(94vw,460px);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.hide{display:none}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+#lock.hide{display:none}
+a.ph{color:var(--ac);font-weight:600;text-decoration:none}
+#lock .box{width:min(92vw,340px);text-align:center}
+#lock input{text-align:center;font-size:22px;letter-spacing:8px;margin:8px 0}
+#lock input.hide{display:none}
+header{border-bottom:3px solid var(--ac);padding-bottom:12px}
+h1{color:var(--ac)}
+.doc{display:flex;gap:12px;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;background:var(--ac) center/cover;color:var(--acx);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;cursor:pointer;border:3px solid var(--bd);flex:none}
+.acts5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.acts5>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font-size:12px;line-height:1.2;text-align:center;cursor:pointer;text-decoration:none;color:var(--tx)}
+.acts5 i{font-style:normal;font-size:20px;color:var(--ac)}
+.rxs{background:#fff;color:#111;border:1px solid #ddd;padding:12px;font-size:13px;line-height:1.35;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.rxs .brand{display:flex;align-items:center;justify-content:center;gap:10px}
+.rxs .brand img{width:52px;height:52px;object-fit:contain}
+.rxs .bt{font-size:30px;font-weight:800;color:#2a9d2a;line-height:1.05}
+.rxs .tg{font-size:11px;letter-spacing:.5px;font-weight:600}
+.rxs .gl{border-top:2px solid #2a9d2a;margin:6px 0}
+.rxs .docs{display:flex;justify-content:space-between;gap:10px}
+.rxs .dn{font-weight:700;font-size:14px}
+.rxs .dq{font-size:10.5px;line-height:1.35;white-space:pre-line}
+.rxs .gbar{background:#2a9d2a;color:#fff;text-align:center;font-size:11px;padding:4px 6px;margin-top:6px;white-space:pre-line;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rxs .pr{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:2px}
+.rxs .pr .rt{text-align:right}
+.rxs hr{border:0;border-top:1px solid #999;margin:8px 0}
+.rxs .ttl{text-align:center;font-weight:700;letter-spacing:1px;margin:6px 0}
+.rxs .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:8px}
+.rxs .kv b{white-space:nowrap}
+.rxs table{width:100%;border-collapse:collapse;margin-top:4px;font-size:11.5px}
+.rxs td{word-break:break-word}
+.rxs th{word-break:normal;font-size:10px;padding:6px 3px}
+.rxs th:first-child{width:34%}
+.rxs th{background:#f2f2f2;text-align:left;padding:6px 4px;border-top:1px solid #ccc;border-bottom:1px solid #ddd}
+.rxs td{padding:6px 4px;border-bottom:1px solid #ddd;vertical-align:top}
+.rxs .rec{font-style:italic;color:#444;margin-top:14px}
+.rxs .sgn{margin-top:22px;margin-left:auto;width:190px;text-align:center}
+.rxs .sgn img{max-width:110px;max-height:60px;display:block;margin:4px auto}
+.rxs .sgn .ln{border-top:1px solid #666;margin-top:2px;padding-top:2px}
+.rxs .ft{border-top:1px solid #999;margin-top:14px;padding-top:6px;font-size:11px;color:#555}
+#tabseg{max-width:100%;overflow-x:auto}
+#tabseg button{white-space:nowrap;padding:8px 9px;font-size:14px}
+#printarea{display:none}
+@media print{body>*{display:none!important}body>#printarea{display:block!important}@page{size:A4;margin:12mm}.rxs{border:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="lock" class="hide"><div class="box"><h1 id="lt">Enter PIN</h1><div class="sub" id="ls"></div><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN"><input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Confirm PIN" class="hide"><div class="sub" id="le" style="color:var(--er);min-height:20px"></div><button class="btn p" id="lgo" style="width:100%">Unlock</button><div style="margin-top:16px"><button class="btn s d" id="lreset">Forgot PIN?</button></div></div></div>
+<div class="wrap" id="appwrap">
+<header>
+<div class="doc"><div class="av" id="av" title="Tap to change photo">DJ</div><input type="file" id="avf" accept="image/*" hidden><div><h1>Dr. Dheeraj Jain</h1><div class="sub">Founder and Director · Skin, hair and homeopathy specialist</div><div class="sub">Dr. Jain’s Clinic · Pen, Khopoli, Panvel, Navi Mumbai, Vashi</div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><button class="btn p" id="add">+ New</button><button class="btn s" id="lockbtn">🔒 Lock</button><button class="btn s" id="instbtn">📲 Install</button><button class="btn s" id="pwbtn">🔑 Change PIN</button></div>
+</header>
+<div class="seg" id="tabseg" style="margin-bottom:12px;width:max-content"></div>
+<div id="apv">
+<div class="stats" id="stats"></div>
+<div class="bar">
+<div class="seg" id="payseg"></div>
+<div class="seg" id="whenseg"></div>
+</div>
+<div class="bar">
+<input type="search" id="q" placeholder="Search name, phone, service…">
+<select id="stf"><option value="">All statuses</option><option value="booked">Booked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option><option value="noshow">No-show</option></select>
+</div>
+<div id="list"></div>
+</div>
+<div id="pav" class="hide">
+<div class="bar"><input type="search" id="pq" placeholder="Search patients…"><button class="btn" id="imp">Import</button></div>
+<div id="plist"></div>
+</div>
+<div id="sav" class="hide">
+<div class="stats" id="sst"></div>
+<div class="bar"><input type="search" id="sq" placeholder="Search medicines, serums…"><select id="scat"><option value="">All types</option><option>Medicine</option><option>Serum</option><option>Injection</option><option>Cream / ointment</option><option>Other</option></select></div>
+<div class="seg" id="sseg" style="margin-bottom:12px;width:max-content"></div>
+<div id="slist"></div>
+</div>
+<div id="rav" class="hide">
+<div class="bar"><input type="search" id="rq" placeholder="Search patient, complaint, medicine…"></div>
+<div id="rlist"></div>
+</div>
+</div>
+
+<dialog id="dlg">
+<h1 id="dt">New appointment</h1>
+<label>Patient name</label><input id="f_name">
+<div class="row"><div><label>Mobile number</label><input id="f_phone" inputmode="tel" placeholder="Mobile number"></div><div><label>Service</label><input id="f_service" list="svc" placeholder="Consultation"><datalist id="svc"><option>Skin consultation</option><option>Hair treatment</option><option>Hair transplant</option><option>Laser procedure</option><option>Anti-ageing</option><option>Homeopathy</option><option>Slimming</option></datalist></div></div>
+<div class="row"><div><label>Age (years)</label><input id="f_age" type="number" min="0" inputmode="numeric"></div><div><label>Gender</label><select id="f_gender"><option value="">—</option><option>Female</option><option>Male</option><option>Other</option></select></div></div>
+<label>Place (where the patient is from)</label><input id="f_place" placeholder="e.g. Pen">
+<div class="row"><div><label>Date</label><input id="f_date" type="date"></div><div><label>Time</label><input id="f_time" type="time"></div></div>
+<div class="row"><div><label>Fee (₹)</label><input id="f_amt" type="number" min="0" inputmode="numeric"></div><div><label>Payment</label><select id="f_pay"><option value="paid">Paid</option><option value="pending">Pending</option><option value="refunded">Refunded</option></select></div></div>
+<label>Notes</label><textarea id="f_notes" rows="2"></textarea>
+<div class="sub" id="err" style="color:var(--er);margin-top:8px"></div>
+<div class="foot"><button class="btn" id="cancel">Close</button><button class="btn p" id="save">Save</button></div>
+</dialog>
+
+<dialog id="pdlg">
+<h1 id="pt">New patient</h1>
+<label>Full name</label><input id="p_name">
+<label>UHID (leave blank to number automatically)</label><input id="p_uhid">
+<div class="row"><div><label>Mobile number</label><input id="p_phone" inputmode="tel" placeholder="Mobile number"></div><div><label>Age</label><input id="p_age" type="number" min="0" inputmode="numeric"></div></div>
+<div class="row"><div><label>Gender</label><select id="p_gender"><option value="">—</option><option>Female</option><option>Male</option><option>Other</option></select></div><div><label>Place (city / village)</label><input id="p_place" placeholder="e.g. Pen"></div></div>
+<label>Address (optional)</label><input id="p_address">
+<label>Medical notes / allergies</label><textarea id="p_notes" rows="3"></textarea>
+<div class="sub" id="perr" style="color:var(--er);margin-top:8px"></div>
+<div class="foot"><button class="btn" id="pcancel">Close</button><button class="btn p" id="psave">Save</button></div>
+</dialog>
+<dialog id="vdlg"><div id="vbody"></div>
+<div class="acts5"><button id="vbook"><i>📅</i>Add Appointment</button><button id="vrx"><i>📋</i>Add Visit / Prescription</button><button id="vedit"><i>✏️</i>Edit</button><a id="vcall" href="#"><i>📞</i>Call</a><button id="vpay"><i>₹</i>Add Payment</button></div>
+<div class="foot"><button class="btn d" id="vdel">Delete patient and visits</button><button class="btn p" id="vclose">Close</button></div></dialog>
+<dialog id="rxdlg"><h1>Add visit / prescription</h1>
+<label>Prescribed by</label><select id="x_by"></select>
+<div class="row"><div><label>Visit date</label><input id="x_date" type="date"></div><div><label>Follow-up date</label><input id="x_follow" type="date"></div></div>
+<label>Complaint / diagnosis</label><textarea id="x_diag" rows="2"></textarea>
+<label>Treatments given (optional)</label><textarea id="x_treat" rows="2"></textarea>
+<label>Medicines</label><div id="x_meds"></div><button class="btn s" id="x_addmed" type="button" style="margin-top:8px">+ Add medicine</button>
+<label>Other prescription text (optional)</label><textarea id="x_rx" rows="2"></textarea>
+<label>Investigations / tests (optional)</label><textarea id="x_inv" rows="2"></textarea>
+<label>Advice / notes</label><textarea id="x_notes" rows="2"></textarea>
+<div class="sub" id="xerr" style="color:var(--er);margin-top:8px"></div>
+<div class="foot"><button class="btn" id="xcancel">Close</button><button class="btn p" id="xsave">Save</button></div></dialog>
+<dialog id="pydlg"><h1>Add payment</h1>
+<div class="row"><div><label>Date</label><input id="y_date" type="date"></div><div><label>Amount (₹)</label><input id="y_amt" type="number" min="0" inputmode="numeric"></div></div>
+<label>Mode</label><select id="y_mode"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option></select>
+<label>Note</label><input id="y_note" placeholder="e.g. Laser session 2">
+<div class="sub" id="yerr" style="color:var(--er);margin-top:8px"></div>
+<div class="foot"><button class="btn" id="ycancel">Close</button><button class="btn p" id="ysave">Save</button></div></dialog>
+<dialog id="idlg">
+<h1>Import patients</h1>
+<div class="sub">Paste CSV or choose a file. First row: name,phone,age,gender,place,address,notes,uhid</div>
+<input id="ifile" type="file" accept=".csv,text/csv,text/plain" style="margin-top:10px">
+<textarea id="icsv" rows="6" style="margin-top:8px" placeholder="name,phone,age,gender,place,address,notes,uhid"></textarea>
+<div class="sub" id="ierr" style="color:var(--er);margin-top:8px"></div>
+<div class="foot"><button class="btn" id="icancel">Close</button><button class="btn p" id="iok">Import</button></div>
+</dialog>
+
+<dialog id="indlg">
+<h1>Install the app</h1>
+<div class="sub">Open this link on the phone, then add it to the home screen.</div>
+<input id="ilink" readonly value="https://YOUR-USERNAME.github.io/YOUR-REPO/" style="margin-top:10px">
+<div class="foot" style="justify-content:flex-start"><button class="btn p" id="icopy">Copy link</button><button class="btn" id="ishare">Share</button></div>
+<label>iPhone (Safari)</label><div class="mt">Tap Share, then Add to Home Screen.</div>
+<label>Android (Chrome)</label><div class="mt">Tap the ⋮ menu, then Add to Home screen or Install app.</div>
+<div class="foot"><button class="btn" id="iclose">Close</button></div>
+</dialog>
+
+<dialog id="sdlg"><h1 id="s_title">New stock item</h1>
+<label>Medicine / serum name</label><input id="s_name">
+<div class="row"><div><label>Type</label><select id="s_cat"><option>Medicine</option><option>Serum</option><option>Injection</option><option>Cream / ointment</option><option>Other</option></select></div><div><label>Unit</label><input id="s_unit" list="sunits" placeholder="strips, vials…"><datalist id="sunits"><option>strips</option><option>tablets</option><option>bottles</option><option>vials</option><option>ampoules</option><option>tubes</option><option>boxes</option><option>pcs</option></datalist></div></div>
+<div class="row"><div><label>Quantity</label><input id="s_qty" type="number" min="0" inputmode="numeric"></div><div><label>Low-stock alert at</label><input id="s_low" type="number" min="0" inputmode="numeric"></div></div>
+<div class="row"><div><label>Price per unit (₹)</label><input id="s_price" type="number" min="0" inputmode="decimal"></div><div><label>Expiry (optional)</label><input id="s_exp" type="date"></div></div>
+<label>Batch no. (optional)</label><input id="s_batch">
+<div class="sub" id="shint" style="margin-top:8px">If this medicine is already in stock, the quantity is added to the existing item.</div>
+<div class="sub" id="serr" style="color:var(--er);margin-top:8px"></div>
+<div class="foot"><button class="btn" id="scancel">Close</button><button class="btn p" id="ssave">Save</button></div></dialog>
+<dialog id="mvdlg"><h1 id="mvt">Add stock</h1><div class="sub" id="mnow"></div>
+<div class="row"><div><label>Quantity</label><input id="m_qty" type="number" min="1" inputmode="numeric"></div><div><label>Date</label><input id="m_date" type="date"></div></div>
+<div id="m_extra"><div class="row"><div><label>Batch (optional)</label><input id="m_batch"></div><div><label>Expiry (optional)</label><input id="m_exp" type="date"></div></div></div>
+<label>Note</label><input id="m_note" placeholder="e.g. supplier invoice, used for a patient">
+<div class="sub" id="merr" style="color:var(--er);margin-top:8px"></div>
+<div class="foot"><button class="btn" id="mcancel">Close</button><button class="btn p" id="msave">Save</button></div></dialog>
+
+<dialog id="pwdlg"><h1>Change PIN</h1>
+<label>Current PIN</label><input id="pw_old" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+<label>New PIN (4 to 6 digits)</label><input id="pw_new" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+<label>Confirm new PIN</label><input id="pw_new2" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+<div class="sub" id="pwerr" style="color:var(--er);margin-top:8px"></div>
+<div class="foot"><button class="btn" id="pwcancel">Close</button><button class="btn p" id="pwsave">Change PIN</button></div></dialog>
+
+<dialog id="rpdlg" style="width:min(96vw,640px)"><div id="rxsheet"></div>
+<div class="sub" style="margin-top:10px">Print / Save PDF opens your phone’s print screen. Choose “Save as PDF” there to keep a copy.</div>
+<div class="foot" style="flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="rp_edit">Edit</button><button class="btn" id="rp_lh">Letterhead</button><button class="btn" id="rp_wa">WhatsApp</button><button class="btn" id="rp_share">Share</button><button class="btn p" id="rp_print">Print / Save PDF</button><button class="btn" id="rp_close">Close</button></div></dialog>
+<dialog id="lhdlg"><h1>Letterhead details</h1><div class="sub">These appear at the top of every prescription. Please check the numbers.</div>
+<label>Clinic name</label><input id="l_clinic">
+<label>Tagline</label><input id="l_tag">
+<label>Doctor 1 name</label><input id="l_n1">
+<label>Doctor 1 qualifications (one line per row)</label><textarea id="l_q1" rows="2"></textarea>
+<div class="row"><div><label>Doctor 1 mobile</label><input id="l_m1" inputmode="tel"></div><div><label>Doctor 1 reg. no.</label><input id="l_r1"></div></div>
+<label>Doctor 1 signature picture (optional)</label><input id="l_s1" type="file" accept="image/*"><div class="mt" id="l_s1t"></div><button class="btn s" id="l_x1" type="button" style="margin-top:4px">Remove signature</button>
+<label>Doctor 2 name (leave blank if none)</label><input id="l_n2">
+<label>Doctor 2 qualifications</label><textarea id="l_q2" rows="2"></textarea>
+<div class="row"><div><label>Doctor 2 mobile</label><input id="l_m2" inputmode="tel"></div><div><label>Doctor 2 reg. no.</label><input id="l_r2"></div></div>
+<label>Doctor 2 signature picture (optional)</label><input id="l_s2" type="file" accept="image/*"><div class="mt" id="l_s2t"></div><button class="btn s" id="l_x2" type="button" style="margin-top:4px">Remove signature</button>
+<label>Branches and timings (one line per row)</label><textarea id="l_bar" rows="3"></textarea>
+<label>Footer note (optional)</label><input id="l_note">
+<div class="foot"><button class="btn" id="lcancel">Close</button><button class="btn p" id="lsave">Save</button></div></dialog>
+<dialog id="pkdlg"><h1>New prescription</h1><label>Patient</label><select id="pk_sel"></select>
+<div class="foot"><button class="btn" id="pk_cancel">Close</button><button class="btn p" id="pk_go">Continue</button></div></dialog>
+<div id="printarea"></div>
+
+<script>
+const KEY="jain-appts-v1";
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const off=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const seed=()=>[
+{id:1,name:"Rohit Sharma",phone:"98xxxxxx01",service:"Consultation",date:off(0),time:"10:00",amt:800,pay:"paid",status:"booked",notes:""},
+{id:2,name:"Anita Verma",phone:"98xxxxxx02",service:"Hair treatment",date:off(0),time:"11:30",amt:1500,pay:"paid",status:"booked",notes:"Follow-up"},
+{id:3,name:"Mohan Lal",phone:"98xxxxxx03",service:"Skin consultation",date:off(1),time:"09:30",amt:1000,pay:"pending",status:"booked",notes:""},
+{id:4,name:"Sneha Gupta",phone:"98xxxxxx04",service:"Consultation",date:off(2),time:"16:00",amt:800,pay:"paid",status:"booked",notes:""},
+{id:5,name:"Kiran Patel",phone:"98xxxxxx05",service:"Consultation",date:off(-2),time:"12:00",amt:800,pay:"paid",status:"completed",notes:""}];
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY));}catch(e){data=null}
+if(!Array.isArray(data))data=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+let pf="paid",wf="upcoming",editing=null,armed=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const label={paid:"Paid",pending:"Payment pending",refunded:"Refunded",booked:"Booked",completed:"Completed",cancelled:"Cancelled",noshow:"No-show"};
+const fmtDate=d=>new Date(d+"T00:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
+const fmtTime=t=>{if(!t)return"";const[h,m]=t.split(":").map(Number);return(h%12||12)+":"+pad(m)+(h<12?" AM":" PM")};
+
+function seg(el,opts,cur,set){el.innerHTML=opts.map(([k,l])=>`<button data-k="${k}" class="${k===cur?"on":""}">${l}</button>`).join("");el.onclick=e=>{const k=e.target.dataset.k;if(k){set(k);render()}}}
+
+function render(){
+const today=off(0),q=$("q").value.trim().toLowerCase(),sf=$("stf").value;
+const paidActive=data.filter(a=>a.pay==="paid"&&a.status!=="cancelled");
+$("stats").innerHTML=[
+["Today’s paid",data.filter(a=>a.date===today&&a.pay==="paid"&&a.status!=="cancelled").length],
+["Upcoming paid",paidActive.filter(a=>a.date>=today&&a.status==="booked").length],
+["Revenue collected",inr(data.filter(a=>a.pay==="paid"&&a.status!=="cancelled").reduce((s,a)=>s+Number(a.amt||0),0))],
+["Awaiting payment",data.filter(a=>a.pay==="pending"&&a.status==="booked").length]
+].map(([l,v])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("");
+seg($("payseg"),[["paid","Paid"],["pending","Pending"],["all","All"]],pf,k=>pf=k);
+seg($("whenseg"),[["today","Today"],["upcoming","Upcoming"],["past","Past"],["all","All"]],wf,k=>wf=k);
+let L=data.filter(a=>(pf==="all"||a.pay===pf)&&(!sf||a.status===sf)&&
+(wf==="all"||(wf==="today"&&a.date===today)||(wf==="upcoming"&&a.date>=today)||(wf==="past"&&a.date<today))&&
+(!q||[a.name,a.phone,a.place,a.service].join(" ").toLowerCase().includes(q)));
+L.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)*(wf==="past"?-1:1));
+$("list").innerHTML=L.length?L.map(card).join(""):`<div class="empty">No appointments match these filters.</div>`;
+}
+function card(a){
+const b=(c,t)=>`<span class="tag ${c}">${t}</span>`;
+const act=[];
+if(a.status==="booked"){act.push(`<button class="btn s" data-a="done" data-id="${a.id}">Complete</button>`,`<button class="btn s" data-a="edit" data-id="${a.id}">Reschedule</button>`,`<button class="btn s" data-a="noshow" data-id="${a.id}">No-show</button>`,`<button class="btn s d" data-a="cancel" data-id="${a.id}">Cancel</button>`)}
+else act.push(`<button class="btn s" data-a="edit" data-id="${a.id}">Edit</button>`,`<button class="btn s" data-a="reopen" data-id="${a.id}">Reopen</button>`);
+if(a.pay==="pending")act.push(`<button class="btn s p" data-a="markpaid" data-id="${a.id}">Mark paid</button>`);
+if(a.pay==="paid")act.push(`<button class="btn s" data-a="refund" data-id="${a.id}">Refund</button>`);
+act.push(`<button class="btn s d" data-a="del" data-id="${a.id}">${armed===a.id?"Tap again to delete":"Delete"}</button>`);
+return `<div class="item"><div class="top"><div><div class="nm">${esc(a.name)}</div><div class="mt">${esc(a.service||"Appointment")}</div>${demo(a)?`<div class="mt">${demo(a)}</div>`:""}<div>${phoneHTML(a.phone,`data-a="addphone" data-id="${a.id}"`)}</div></div><div class="amt">${inr(a.amt)}</div></div>
+<div class="tags">${b("",fmtDate(a.date)+", "+fmtTime(a.time))}${b(a.pay+(a.pay==="pending"?" pay":""),label[a.pay])}${b(a.status,label[a.status])}</div>
+${a.notes?`<div class="mt" style="margin-bottom:8px">${esc(a.notes)}</div>`:""}<div class="acts">${act.join("")}</div></div>`}
+
+$("list").onclick=e=>{
+const t=e.target.closest("button[data-a]");if(!t)return;
+const id=Number(t.dataset.id),a=data.find(x=>x.id===id),k=t.dataset.a;
+if(k!=="del")armed=null;
+if(k==="edit")return openForm(a);
+if(k==="addphone"){openForm(a);$("f_phone").focus();return}
+if(k==="del"){if(armed===id){data=data.filter(x=>x.id!==id);armed=null;save()}else armed=id;return render()}
+if(k==="done")a.status="completed";
+if(k==="noshow")a.status="noshow";
+if(k==="cancel")a.status="cancelled";
+if(k==="reopen")a.status="booked";
+if(k==="markpaid")a.pay="paid";
+if(k==="refund")a.pay="refunded";
+save();render()};
+["q","stf"].forEach(i=>$(i).oninput=render);
+
+function openForm(a){
+editing=a?a.id:null;$("dt").textContent=a?"Edit appointment":"New appointment";$("err").textContent="";
+const v=a||{name:"",phone:"",service:"Consultation",date:off(0),time:"10:00",amt:800,pay:"paid",notes:""};
+["name","phone","service","date","time","amt","pay","notes","age","gender","place"].forEach(k=>$("f_"+k).value=v[k]??"");
+if(a){const pt=pts.find(x=>same(x,a));if(pt)["age","gender","place"].forEach(k=>{if(!$("f_"+k).value)$("f_"+k).value=pt[k]??""})}
+$("dlg").showModal()}
+$("add").onclick=()=>openForm(null);
+$("cancel").onclick=()=>$("dlg").close();
+$("save").onclick=()=>{
+const v={};["name","phone","service","date","time","amt","pay","notes","age","gender","place"].forEach(k=>v[k]=$("f_"+k).value.trim());
+if(!v.name||!v.date||!v.time){$("err").textContent="Name, date and time are required.";return}
+v.amt=Number(v.amt)||0;
+if(editing){Object.assign(data.find(x=>x.id===editing),v)}
+else data.push({id:Date.now(),status:"booked",...v});
+save();$("dlg").close();render()};
+/* ---- Patient records ---- */
+const PK="jain-patients-v1";
+let pts;try{pts=JSON.parse(localStorage.getItem(PK))}catch(e){pts=null}
+if(!Array.isArray(pts))pts=[];
+const savep=()=>{try{localStorage.setItem(PK,JSON.stringify(pts))}catch(e){}};
+const digits=s=>String(s||"").replace(/\D/g,"");
+const same=(p,a)=>(p.phone&&a.phone)?digits(p.phone)===digits(a.phone):String(p.name).trim().toLowerCase()===String(a.name).trim().toLowerCase();
+const visits=p=>data.filter(a=>same(p,a)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+function sync(){let ch=false;data.forEach(a=>{if(!pts.some(p=>same(p,a))){pts.push({id:"p"+Date.now()+Math.floor(Math.random()*1e5),name:a.name,phone:a.phone||"",age:a.age||"",gender:a.gender||"",place:a.place||"",address:"",notes:""});ch=true}else{const q=pts.find(x=>same(x,a));if(q)["phone","age","gender","place"].forEach(k=>{if(a[k]&&!q[k]){q[k]=a[k];ch=true}})}});pts.forEach(p=>{if(!p.uhid){p.uhid=String(Math.max(1000,...pts.map(q=>parseInt(q.uhid)||0))+1);ch=true}});if(ch)savep()}
+let tab="appts",pedit=null,pview=null,parmed=false;
+function applyTab(){
+$("apv").classList.toggle("hide",tab!=="appts");
+$("pav").classList.toggle("hide",tab!=="pts");
+$("sav").classList.toggle("hide",tab!=="stock");
+$("rav").classList.toggle("hide",tab!=="rx");
+$("add").textContent=tab==="appts"?"+ New":tab==="pts"?"+ Patient":tab==="rx"?"+ Rx":"+ Stock";
+seg($("tabseg"),[["appts","Appointments"],["pts","Patients"],["rx","Prescriptions"],["stock","Stock"]],tab,k=>tab=k)}
+function renderP(){
+sync();
+const q=$("pq").value.trim().toLowerCase();
+const L=pts.filter(p=>!q||[p.name,p.phone,p.place,p.notes].join(" ").toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+$("plist").innerHTML=L.length?L.map(p=>{const v=visits(p),paid=v.filter(a=>a.pay==="paid"&&a.status!=="cancelled").reduce((s,a)=>s+Number(a.amt||0),0),last=v[0];
+const info=[p.age?p.age+" yrs":"",p.gender,p.place].filter(Boolean).map(esc).join(" · ")||"No details yet";
+return `<div class="item" data-pid="${p.id}" style="cursor:pointer"><div class="top"><div><div class="nm">${esc(p.name)}</div><div class="mt">${info}</div><div>${phoneHTML(p.phone)}</div></div><div class="amt">${inr(paid)}</div></div><div class="mt" style="margin-top:6px">${v.length} visit${v.length===1?"":"s"}${last?" · last "+fmtDate(last.date):""}</div></div>`}).join(""):`<div class="empty">No patient records yet. Tap + Patient or Import.</div>`}
+const baseRender=render;
+render=function(){baseRender();renderP();renderS();renderR();applyTab()};
+$("pq").oninput=render;
+$("add").onclick=()=>tab==="appts"?openForm(null):tab==="pts"?openP(null):tab==="rx"?openPick():openS(null);
+function openP(p){pedit=p?p.id:null;$("pt").textContent=p?"Edit patient":"New patient";$("perr").textContent="";
+const v=p||{name:"",phone:"",age:"",gender:"",address:"",notes:""};
+["name","phone","age","gender","place","address","notes","uhid"].forEach(k=>$("p_"+k).value=v[k]??"");$("pdlg").showModal()}
+$("pcancel").onclick=()=>$("pdlg").close();
+$("psave").onclick=()=>{const v={};["name","phone","age","gender","place","address","notes","uhid"].forEach(k=>v[k]=$("p_"+k).value.trim());
+if(!v.name){$("perr").textContent="Name is required.";return}
+if(pedit){const o=pts.find(x=>x.id===pedit);data.forEach(a=>{if(same(o,a)){a.name=v.name;a.phone=v.phone}});save();Object.assign(o,v)}
+else pts.push({id:"p"+Date.now(),...v});
+savep();$("pdlg").close();render()};
+$("plist").onclick=e=>{if(e.target.closest("a"))return;const c=e.target.closest("[data-pid]");if(c)openV(c.dataset.pid)};
+function openV(id){const p=pts.find(x=>x.id===id);if(!p)return;pview=id;parmed=false;const v=visits(p);
+renderV(p,v);
+$("vdel").textContent="Delete patient and visits";$("vcall").href=p.phone?"tel:"+String(p.phone).replace(/[^0-9+]/g,""):"#";if(!$("vdlg").open)$("vdlg").showModal();const ap=$("vaddph");if(ap)ap.onclick=()=>{$("vedit").click();$("p_phone").focus()}}
+$("vclose").onclick=()=>$("vdlg").close();
+$("vedit").onclick=()=>{const p=pts.find(x=>x.id===pview);$("vdlg").close();openP(p)};
+$("vbook").onclick=()=>{const p=pts.find(x=>x.id===pview);$("vdlg").close();tab="appts";openForm(null);$("f_name").value=p.name;$("f_phone").value=p.phone||"";$("f_age").value=p.age||"";$("f_gender").value=p.gender||"";$("f_place").value=p.place||"";render()};
+$("vdel").onclick=()=>{if(!parmed){parmed=true;$("vdel").textContent="Tap again to confirm";return}
+const p=pts.find(x=>x.id===pview);data=data.filter(a=>!same(p,a));pts=pts.filter(x=>x.id!==pview);save();savep();$("vdlg").close();render()};
+$("imp").onclick=()=>{$("icsv").value="";$("ifile").value="";$("ierr").textContent="";$("idlg").showModal()};
+$("icancel").onclick=()=>$("idlg").close();
+$("ifile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("icsv").value=r.result};r.readAsText(f)};
+function parseCSV(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}
+else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";if(r.some(x=>x.trim()))rows.push(r);r=[]}else c+=ch}
+r.push(c);if(r.some(x=>x.trim()))rows.push(r);return rows}
+$("iok").onclick=()=>{const rows=parseCSV($("icsv").value);
+if(rows.length<2){$("ierr").textContent="Need a header row and at least one patient.";return}
+const h=rows[0].map(x=>x.trim().toLowerCase());
+if(!h.includes("name")){$("ierr").textContent="The first row must include a “name” column.";return}
+let n=0;rows.slice(1).forEach(r=>{const g=k=>(r[h.indexOf(k)]||"").trim();
+const v={name:g("name"),phone:g("phone"),age:g("age"),gender:g("gender"),place:g("place"),address:g("address"),notes:g("notes"),uhid:g("uhid")};
+if(!v.name||pts.some(p=>same(p,v)))return;pts.push({id:"p"+Date.now()+"_"+n,...v});n++});
+savep();$("idlg").close();render()};
+const AK="jain-photo-v1";
+const LOGO=$("appicon").href;
+{const l=document.createElement("link");l.rel="icon";l.href=LOGO;document.head.appendChild(l)}
+function setAv(u){const a=$("av");a.style.backgroundImage="url("+(u||LOGO)+")";a.textContent=""}
+try{setAv(localStorage.getItem(AK))}catch(e){}
+$("av").onclick=()=>$("avf").click();
+$("avf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=240,c=document.createElement("canvas");c.width=c.height=s;const m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);const u=c.toDataURL("image/jpeg",0.85);setAv(u);try{localStorage.setItem(AK,u)}catch(x){}};im.src=r.result};r.readAsDataURL(f)};
+/* ---- PIN lock ---- */
+const LK="jain-pin-v1";
+const hashPin=async s=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("jain|"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of "jain|"+s)h=((h<<5)+h+c.charCodeAt(0))|0;return"f"+h}};
+let stored=null;try{stored=localStorage.getItem(LK)}catch(e){}
+let rarm=false;
+function showLock(){document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+$("appwrap").classList.add("hide");$("lock").classList.remove("hide");
+const setup=!stored;
+$("lt").textContent=setup?"Set a PIN":"Enter PIN";
+$("ls").textContent=setup?"Choose 4 to 6 digits to protect patient records.":"Dr. Jain’s Clinic";
+$("pin2").classList.toggle("hide",!setup);$("lreset").classList.toggle("hide",setup);
+$("lgo").textContent=setup?"Save PIN":"Unlock";
+$("pin").value="";$("pin2").value="";$("le").textContent="";rarm=false;$("lreset").textContent="Forgot PIN?"}
+function unlock(){$("lock").classList.add("hide");$("appwrap").classList.remove("hide")}
+$("lgo").onclick=async()=>{const p=$("pin").value.trim();
+if(!stored){if(!/^\d{4,6}$/.test(p)){$("le").textContent="PIN must be 4 to 6 digits.";return}
+if(p!==$("pin2").value.trim()){$("le").textContent="The PINs don’t match.";return}
+stored=await hashPin(p);try{localStorage.setItem(LK,stored)}catch(e){}unlock()}
+else if(await hashPin(p)===stored)unlock();
+else{$("le").textContent="Wrong PIN.";$("pin").value=""}};
+$("pin").onkeydown=e=>{if(e.key==="Enter"){stored?$("lgo").click():$("pin2").focus()}};
+$("pin2").onkeydown=e=>{if(e.key==="Enter")$("lgo").click()};
+$("lreset").onclick=()=>{if(!rarm){rarm=true;$("lreset").textContent="This erases ALL data. Tap again to confirm.";return}
+try{[KEY,PK,AK,LK,SK].forEach(k=>localStorage.removeItem(k))}catch(e){}
+data=seed();pts=[];stock=[];stored=null;setAv(null);render();showLock()};
+$("lockbtn").onclick=showLock;
+let hid=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(stored&&hid&&Date.now()-hid>60000)showLock()});
+const phoneHTML=(p,at)=>p?`<a class="ph" href="tel:${esc(String(p).replace(/[^\d+]/g,""))}">📞 ${esc(p)}</a>`:(at?`<button class="btn s" ${at}>+ Add mobile number</button>`:`<span class="mt">📞 No mobile number</span>`);
+$("instbtn").onclick=()=>$("indlg").showModal();
+$("iclose").onclick=()=>$("indlg").close();
+if(!navigator.share)$("ishare").classList.add("hide");
+$("icopy").onclick=async()=>{const el=$("ilink");try{await navigator.clipboard.writeText(el.value);$("icopy").textContent="Copied ✓"}catch(e){el.select();$("icopy").textContent="Now copy it"}setTimeout(()=>$("icopy").textContent="Copy link",2500)};
+$("ishare").onclick=async()=>{try{await navigator.share({title:"Dr. Jain’s Clinic app",url:$("ilink").value})}catch(e){}};
+let varm=null;
+function renderV(p,v){
+const info=[p.age?p.age+" yrs":"",p.gender,p.place].filter(Boolean).map(esc).join(" · ");
+const rx=(p.rx||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+const py=(p.pays||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+const billed=v.filter(a=>a.pay==="paid"&&a.status!=="cancelled").reduce((s,a)=>s+Number(a.amt||0),0);
+const recd=py.reduce((s,a)=>s+Number(a.amt||0),0);
+const row=h=>`<div class="mt" style="padding:6px 0;border-top:1px solid var(--bd)">${h}</div>`;
+const rm=(t,id)=>`<div><button class="btn s d" data-del="${t}:${id}" style="margin-top:4px">${varm===t+":"+id?"Tap again to remove":"Remove"}</button></div>`;
+$("vbody").innerHTML=`<h1>${esc(p.name)}</h1>${p.uhid?`<div class="mt">UHID: ${esc(p.uhid)}</div>`:""}<div class="mt">${info}</div><div>${phoneHTML(p.phone,'id="vaddph"')}</div>${p.address?`<div class="mt">${esc(p.address)}</div>`:""}
+<div class="stats" style="grid-template-columns:repeat(3,1fr);margin:12px 0 0"><div class="st"><b>${v.length}</b><span>Appointments</span></div><div class="st"><b>${inr(billed)}</b><span>Fees paid</span></div><div class="st"><b>${inr(recd)}</b><span>Payments recorded</span></div></div>
+<label>Medical notes / allergies</label><div style="white-space:pre-wrap">${esc(p.notes)||"—"}</div>
+<label>Visits / prescriptions</label>${rx.length?rx.map(x=>row(`<b style="color:var(--tx)">${fmtDate(x.date)}</b>${x.follow?" · follow-up "+fmtDate(x.follow):""}${x.diag?`<div>Dx: ${esc(x.diag)}</div>`:""}${(x.meds||[]).map(m=>`<div>💊 ${esc(m.n)}${m.d?" — "+esc(m.d):""}${m.t?" · "+esc(m.t):""}${m.i?" · "+esc(m.i):""}</div>`).join("")}${x.rx?`<div style="white-space:pre-wrap">Rx: ${esc(x.rx)}</div>`:""}${x.notes?`<div>${esc(x.notes)}</div>`:""}<div style="margin-top:4px"><button class="btn s p" data-rxp="${x.id}">Print / Share</button></div>${rm("rx",x.id)}`)).join(""):`<div class="mt">None yet.</div>`}
+<label>Payments</label>${py.length?py.map(x=>row(`${fmtDate(x.date)} · <b style="color:var(--tx)">${inr(x.amt)}</b> · ${esc(x.mode)}${x.note?" · "+esc(x.note):""}${rm("pay",x.id)}`)).join(""):`<div class="mt">None yet.</div>`}
+<label>Appointments</label>${v.length?v.map(a=>row(`${fmtDate(a.date)}, ${fmtTime(a.time)} · ${esc(a.service)} · ${inr(a.amt)} · ${label[a.pay]} · ${label[a.status]}`)).join(""):`<div class="mt">No appointments yet.</div>`}`}
+$("vbody").onclick=e=>{const pr=e.target.closest("[data-rxp]");if(pr){openRx(pview,pr.dataset.rxp);return}const b=e.target.closest("[data-del]");if(!b)return;const k=b.dataset.del;
+if(varm!==k){varm=k;return openV(pview)}
+const[t,id]=k.split(":");const p=pts.find(x=>x.id===pview);
+if(t==="rx")p.rx=(p.rx||[]).filter(x=>x.id!==id);else p.pays=(p.pays||[]).filter(x=>x.id!==id);
+varm=null;savep();openV(pview)};
+$("vcall").onclick=e=>{const p=pts.find(x=>x.id===pview);if(p&&!p.phone){e.preventDefault();$("vedit").click();$("p_phone").focus()}};
+$("vrx").onclick=()=>{rxedit=null;$("x_date").value=off(0);$("x_follow").value="";["diag","rx","notes","inv","treat"].forEach(k=>$("x_"+k).value="");$("x_meds").innerHTML="";addMed();fillBy();$("xerr").textContent="";$("rxdlg").showModal()};
+$("xcancel").onclick=()=>$("rxdlg").close();
+$("xsave").onclick=()=>{const v={date:$("x_date").value,follow:$("x_follow").value,diag:$("x_diag").value.trim(),rx:$("x_rx").value.trim(),inv:$("x_inv").value.trim(),treat:$("x_treat").value.trim(),by:$("x_by").value,at:Date.now(),meds:getMeds(),notes:$("x_notes").value.trim()};
+if(!v.date){$("xerr").textContent="Date is required.";return}
+if(!v.diag&&!v.rx&&!v.notes&&!v.inv&&!v.treat&&!v.meds.length){$("xerr").textContent="Add a diagnosis, prescription or note.";return}
+const p=pts.find(x=>x.id===pview);let nid;if(rxedit){const o=(p.rx||[]).find(r=>r.id===rxedit);Object.assign(o,v,{at:o.at||v.at});nid=rxedit}else{nid="x"+Date.now();(p.rx=p.rx||[]).push({id:nid,...v})}rxedit=null;savep();$("rxdlg").close();if($("vdlg").open)openV(pview);render();openRx(pview,nid)};
+$("vpay").onclick=()=>{$("y_date").value=off(0);$("y_amt").value="";$("y_mode").value="Cash";$("y_note").value="";$("yerr").textContent="";$("pydlg").showModal()};
+$("ycancel").onclick=()=>$("pydlg").close();
+$("ysave").onclick=()=>{const amt=Number($("y_amt").value);if(!$("y_date").value||!(amt>0)){$("yerr").textContent="Enter a date and an amount above zero.";return}
+const p=pts.find(x=>x.id===pview);(p.pays=p.pays||[]).push({id:"y"+Date.now(),date:$("y_date").value,amt,mode:$("y_mode").value,note:$("y_note").value.trim()});savep();$("pydlg").close();openV(pview)};
+const demo=a=>{const p=pts.find(x=>same(x,a))||{};const ag=p.age||a.age;return[ag?ag+" yrs":"",p.gender||a.gender,p.place||a.place].filter(Boolean).map(esc).join(" · ")};
+/* ---- Stock ---- */
+const SK="jain-stock-v1";
+let stock;try{stock=JSON.parse(localStorage.getItem(SK))}catch(e){stock=null}
+if(!Array.isArray(stock))stock=[];
+const saveS=()=>{try{localStorage.setItem(SK,JSON.stringify(stock))}catch(e){}};
+let sf="all",sopen=null,sedit=null,mvid=null,mvkind="add",sarm=null;
+const num=n=>Number(n)||0;
+const dleft=s=>s.expiry?Math.round((new Date(s.expiry+"T00:00")-new Date(off(0)+"T00:00"))/864e5):null;
+const isLow=s=>num(s.qty)<=num(s.low);
+function renderS(){
+const q=$("sq").value.trim().toLowerCase(),c=$("scat").value;
+const low=stock.filter(isLow),exp=stock.filter(s=>{const d=dleft(s);return d!==null&&d<=60});
+const val=stock.reduce((t,s)=>t+num(s.qty)*num(s.price),0);
+$("sst").innerHTML=[["Items",stock.length],["Low or out",low.length],["Expiring / expired",exp.length],["Stock value",inr(val)]].map(([l,v])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("");
+seg($("sseg"),[["all","All"],["low","Low stock"],["exp","Expiring"]],sf,k=>sf=k);
+const L=stock.filter(s=>(!c||s.cat===c)&&(!q||[s.name,s.cat,s.batch].join(" ").toLowerCase().includes(q))&&(sf==="all"||(sf==="low"&&isLow(s))||(sf==="exp"&&dleft(s)!==null&&dleft(s)<=60))).sort((a,b)=>a.name.localeCompare(b.name));
+$("slist").innerHTML=L.length?L.map(sCard).join(""):`<div class="empty">${stock.length?"No items match.":"No stock yet. Tap + Stock to add a medicine or serum."}</div>`}
+function sCard(s){
+const d=dleft(s),tag=(c,t)=>`<span class="tag ${c}">${t}</span>`,tags=[];
+if(num(s.qty)<=0)tags.push(tag("refunded","Out of stock"));else if(isLow(s))tags.push(tag("pending pay","Low stock"));
+if(d!==null&&d<0)tags.push(tag("refunded","Expired"));else if(d!==null&&d<=60)tags.push(tag("pending pay","Expires in "+d+" days"));
+const meta=[s.cat,s.price?inr(s.price)+" / "+s.unit:"",s.batch?"Batch "+s.batch:"",s.expiry?"Exp "+fmtDate(s.expiry):""].filter(Boolean).map(esc).join(" · ");
+const log=sopen===s.id?`<div style="margin-top:8px">${(s.log||[]).slice().reverse().map(x=>`<div class="mt" style="padding:4px 0;border-top:1px solid var(--bd)">${fmtDate(x.d)} · <b style="color:var(--tx)">${x.q>0?"+":""}${x.q}</b>${x.note?" · "+esc(x.note):""}</div>`).join("")||`<div class="mt">No history.</div>`}</div>`:"";
+return `<div class="item"><div class="top"><div><div class="nm">${esc(s.name)}</div><div class="mt">${meta}</div></div><div class="amt" style="text-align:right">${num(s.qty)}<div class="mt">${esc(s.unit||"units")}</div></div></div>${tags.length?`<div class="tags">${tags.join("")}</div>`:""}
+<div class="acts" style="margin-top:8px"><button class="btn s p" data-s="add" data-id="${s.id}">+ Add stock</button><button class="btn s" data-s="use" data-id="${s.id}">− Use</button><button class="btn s" data-s="log" data-id="${s.id}">${sopen===s.id?"Hide history":"History"}</button><button class="btn s" data-s="edit" data-id="${s.id}">Edit</button><button class="btn s d" data-s="del" data-id="${s.id}">${sarm===s.id?"Tap again to delete":"Delete"}</button></div>${log}</div>`}
+$("sq").oninput=render;$("scat").onchange=render;
+$("slist").onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;const id=b.dataset.id,k=b.dataset.s,s=stock.find(x=>x.id===id);if(!s)return;
+if(k!=="del")sarm=null;
+if(k==="log"){sopen=sopen===id?null:id;return renderS()}
+if(k==="edit")return openS(s);
+if(k==="add"||k==="use")return openMv(s,k);
+if(k==="del"){if(sarm===id){stock=stock.filter(x=>x.id!==id);sarm=null;saveS()}else sarm=id;renderS()}};
+const sm={name:"s_name",cat:"s_cat",unit:"s_unit",qty:"s_qty",low:"s_low",price:"s_price",expiry:"s_exp",batch:"s_batch"};
+function openS(s){sedit=s?s.id:null;$("s_title").textContent=s?"Edit item":"New stock item";$("shint").classList.toggle("hide",!!s);$("serr").textContent="";
+const v=s||{name:"",cat:"Medicine",unit:"",qty:"",low:"",price:"",expiry:"",batch:""};
+Object.keys(sm).forEach(k=>$(sm[k]).value=v[k]??"");$("sdlg").showModal()}
+$("scancel").onclick=()=>$("sdlg").close();
+$("ssave").onclick=()=>{const v={name:$("s_name").value.trim(),cat:$("s_cat").value,unit:$("s_unit").value.trim()||"units",qty:Math.floor(num($("s_qty").value)),low:Math.floor(num($("s_low").value)),price:num($("s_price").value),expiry:$("s_exp").value,batch:$("s_batch").value.trim()};
+if(!v.name){$("serr").textContent="Name is required.";return}
+const d=off(0);
+if(sedit){const s=stock.find(x=>x.id===sedit),diff=v.qty-num(s.qty);Object.assign(s,v);if(diff)(s.log=s.log||[]).push({d,q:diff,note:"Stock corrected"})}
+else{const ex=stock.find(x=>x.name.toLowerCase()===v.name.toLowerCase()&&String(x.unit).toLowerCase()===v.unit.toLowerCase());
+if(ex){ex.qty=num(ex.qty)+v.qty;if(v.price)ex.price=v.price;if(v.batch)ex.batch=v.batch;if(v.low)ex.low=v.low;if(v.expiry&&(!ex.expiry||v.expiry<ex.expiry))ex.expiry=v.expiry;if(v.qty)(ex.log=ex.log||[]).push({d,q:v.qty,note:"Added again"});sopen=ex.id}
+else{const s={id:"s"+Date.now()+Math.floor(Math.random()*1e4),...v,log:[]};if(v.qty)s.log.push({d,q:v.qty,note:"Opening stock"});stock.push(s)}}
+saveS();$("sdlg").close();renderS()};
+function openMv(s,kind){mvid=s.id;mvkind=kind;$("mvt").textContent=(kind==="add"?"Add stock — ":"Use stock — ")+s.name;
+$("mnow").textContent="In stock now: "+num(s.qty)+" "+(s.unit||"");
+["m_qty","m_batch","m_exp","m_note"].forEach(i=>$(i).value="");$("m_date").value=off(0);
+$("m_extra").classList.toggle("hide",kind!=="add");$("merr").textContent="";$("mvdlg").showModal()}
+$("mcancel").onclick=()=>$("mvdlg").close();
+$("msave").onclick=()=>{const s=stock.find(x=>x.id===mvid),q=Math.floor(num($("m_qty").value));
+if(q<=0){$("merr").textContent="Enter a quantity above zero.";return}
+if(mvkind==="use"&&q>num(s.qty)){$("merr").textContent="Only "+num(s.qty)+" in stock.";return}
+if(mvkind==="add"){s.qty=num(s.qty)+q;const b=$("m_batch").value.trim(),x=$("m_exp").value;if(b)s.batch=b;if(x&&(!s.expiry||x<s.expiry))s.expiry=x}else s.qty=num(s.qty)-q;
+(s.log=s.log||[]).push({d:$("m_date").value||off(0),q:mvkind==="add"?q:-q,note:$("m_note").value.trim()});
+saveS();$("mvdlg").close();sopen=s.id;renderS()};
+$("pwbtn").onclick=()=>{["pw_old","pw_new","pw_new2"].forEach(i=>$(i).value="");$("pwerr").textContent="";$("pwdlg").showModal()};
+$("pwcancel").onclick=()=>$("pwdlg").close();
+$("pwsave").onclick=async()=>{const o=$("pw_old").value.trim(),n=$("pw_new").value.trim();
+if(stored&&await hashPin(o)!==stored){$("pwerr").textContent="The current PIN is wrong.";return}
+if(!/^\d{4,6}$/.test(n)){$("pwerr").textContent="The new PIN must be 4 to 6 digits.";return}
+if(n!==$("pw_new2").value.trim()){$("pwerr").textContent="The new PINs don’t match.";return}
+if(n===o){$("pwerr").textContent="Choose a different PIN.";return}
+stored=await hashPin(n);try{localStorage.setItem(LK,stored)}catch(e){}
+$("pwdlg").close();$("pwbtn").textContent="🔑 PIN changed ✓";setTimeout(()=>$("pwbtn").textContent="🔑 Change PIN",2500)};
+if(/^https?:/.test(location.protocol))$("ilink").value=location.href.split("#")[0].split("?")[0];
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* ---- Prescription ---- */
+const LHK="jain-letterhead-v2";
+const LHD={clinic:"Dr. Jain’s Clinic",tag:"SKIN | HAIR | SLIMMING | LASER | HOMEOPATHY",
+n1:"Dr. Dheeraj Jain",q1:"B.H.M.S.\nCosmetologist & Trichologist",m1:"9823520099",r1:"50992",
+n2:"Dr. Jyotsna Jain",q2:"B.H.M.S. General Physician & Surgeon\nCosmetologist & Trichologist",m2:"8169291212",r2:"42010",
+bar:"PEN Branch: Monday to Saturday 10am to 1pm, 4pm to 9pm",
+note:"",sig1:"",sig2:""};
+let lh={...LHD};try{lh={...LHD,...(JSON.parse(localStorage.getItem(LHK))||{})}}catch(e){}
+const fdl=d=>d?new Date(d+"T00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).replace(/ /g,"-"):"";
+const dmy=d=>pad(d.getDate())+"-"+pad(d.getMonth()+1)+"-"+d.getFullYear();
+const tm=d=>d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",hour12:true});
+function addMed(m){m=m||{};const d=document.createElement("div");d.className="medrow";d.style.cssText="border:1px solid var(--bd);border-radius:10px;padding:8px;margin-top:8px";
+d.innerHTML=`<input class="m_n" placeholder="Medicine name" value="${esc(m.n)}"><div class="row" style="margin-top:6px"><input class="m_d" placeholder="Dosage (1-0-1)" value="${esc(m.d)}"><input class="m_t" placeholder="Duration (15 days)" value="${esc(m.t)}"></div><div class="row" style="margin-top:6px"><input class="m_m" placeholder="Measure (1 tab, 5 ml)" value="${esc(m.m)}"><input class="m_i" placeholder="Instruction (after food)" value="${esc(m.i)}"></div><button class="btn s d" type="button" style="margin-top:6px">Remove medicine</button>`;
+d.querySelector("button").onclick=()=>d.remove();$("x_meds").appendChild(d)}
+const getMeds=()=>[...document.querySelectorAll("#x_meds .medrow")].map(r=>({n:r.querySelector(".m_n").value.trim(),d:r.querySelector(".m_d").value.trim(),t:r.querySelector(".m_t").value.trim(),m:r.querySelector(".m_m").value.trim(),i:r.querySelector(".m_i").value.trim()})).filter(m=>m.n);
+$("x_addmed").onclick=()=>addMed();
+function fillBy(sel){const o=[];if(lh.n1)o.push(`<option value="1">${esc(lh.n1)}</option>`);if(lh.n2)o.push(`<option value="2">${esc(lh.n2)}</option>`);$("x_by").innerHTML=o.join("");if(sel)$("x_by").value=sel}
+function sheetHTML(p,x){
+const L=lh,d=esc,by=x.by==="2"&&L.n2?2:1,dn=by===2?L.n2:L.n1,dq=by===2?L.q2:L.q1,dr=by===2?L.r2:L.r1,sg=by===2?L.sig2:L.sig1;
+const sex=[p.gender,p.age?p.age+"y":""].filter(Boolean).join("/");
+const when=fdl(x.date)+(x.at?" "+tm(new Date(x.at)).toLowerCase():"");
+const meds=x.meds||[];
+const tbl=meds.length?`<table><tr><th>Medicine / Description</th><th>Dosage</th><th>Duration</th><th>Measure</th><th>Instruction</th></tr>${meds.map(m=>`<tr><td>${d(m.n)}</td><td>${d(m.d)}</td><td>${d(m.t)}</td><td>${d(m.m)}</td><td>${d(m.i)}</td></tr>`).join("")}</table>`:"";
+const kv=[["Complaint",x.diag],["Treatments Given",x.treat],["Investigations",x.inv],["Advice",x.notes],["Follow-up",x.follow?fdl(x.follow):""]].filter(r=>r[1]).map(r=>`<b>${r[0]} :</b><div style="white-space:pre-wrap">${d(r[1])}</div>`).join("");
+const doc=(n,q,m,r,al)=>n?`<div style="text-align:${al}"><div class="dn">${d(n)}</div><div class="dq">${d(q)}${m?"\nMob. No. - "+d(m):""}${r?"\nReg. No. - "+d(r):""}</div></div>`:"<div></div>";
+return `<div class="rxs"><div class="brand"><img src="${LOGO}" alt=""><div><div class="bt">${d(L.clinic)}</div>${L.tag?`<div class="tg">${d(L.tag)}</div>`:""}</div></div><div class="gl"></div>
+<div class="docs">${doc(L.n1,L.q1,L.m1,L.r1,"left")}${doc(L.n2,L.q2,L.m2,L.r2,"right")}</div>
+${L.bar?`<div class="gbar">${d(L.bar)}</div>`:""}
+<div class="pr" style="margin-top:8px"><div><b>${d(p.name)}</b> ${sex?"("+d(sex)+")":""}</div><div class="rt"><b>${d(dn)}</b></div></div>
+<div class="pr"><div>UHID : ${d(p.uhid)||"—"}</div><div class="rt">${d(String(dq||"").split("\n").join(", "))}</div></div>
+<div class="pr"><div>${d(p.phone)}</div><div class="rt">${dr?"Registration No.: "+d(dr):""}</div></div>
+<hr><div class="ttl">PRESCRIPTION</div><div><b>Date:</b> ${when}</div>
+<div class="kv">${kv}</div>
+<div style="margin-top:10px"><b>Rx</b></div>${tbl}${x.rx?`<div style="white-space:pre-wrap;margin-top:6px">${d(x.rx)}</div>`:""}
+${x.at?`<div class="rec">Recorded on ${dmy(new Date(x.at))} ${tm(new Date(x.at))}</div>`:""}
+<div class="sgn"><div>For ${d(L.clinic)}</div>${sg?`<img src="${sg}" alt="">`:`<div style="height:46px"></div>`}<div class="ln">${d(dn)}</div></div>
+${L.note?`<div class="ft">${d(L.note)}</div>`:""}</div>`}
+function rxText(p,x){const L=lh,by=x.by==="2"&&L.n2?2:1,dn=by===2?L.n2:L.n1,dq=(by===2?L.q2:L.q1||"").split("\n").join(", "),dr=by===2?L.r2:L.r1;
+const sex=[p.gender,p.age?p.age+"y":""].filter(Boolean).join("/");
+return [L.clinic,dn+(dq?" ("+dq+")":""),dr?"Reg. No.: "+dr:"","","Patient: "+p.name+(sex?" ("+sex+")":""),"Date: "+fdl(x.date),x.diag?"Complaint: "+x.diag:"",x.treat?"Treatments: "+x.treat:"","","Rx",...(x.meds||[]).map((m,i)=>(i+1)+". "+m.n+[m.d,m.t,m.m,m.i].filter(Boolean).map(s=>" - "+s).join("")),x.rx||"",x.inv?"Tests: "+x.inv:"",x.notes?"Advice: "+x.notes:"",x.follow?"Follow-up: "+fdl(x.follow):"","",dn].filter((s,i,a)=>s!==""||(i>0&&a[i-1]!=="")).join("\n")}
+let rxcur=null,rxedit=null;
+function openRx(pid,xid){const p=pts.find(q=>q.id===pid),x=p&&(p.rx||[]).find(r=>r.id===xid);if(!x)return;rxcur={p,x};$("rxsheet").innerHTML=sheetHTML(p,x);if(!$("rpdlg").open)$("rpdlg").showModal()}
+$("rp_close").onclick=()=>$("rpdlg").close();
+$("rp_print").onclick=()=>{$("printarea").innerHTML=sheetHTML(rxcur.p,rxcur.x);window.print()};
+addEventListener("afterprint",()=>{$("printarea").innerHTML=""});
+$("rp_share").onclick=async()=>{const t=rxText(rxcur.p,rxcur.x);try{if(navigator.share)await navigator.share({title:"Prescription",text:t});else{await navigator.clipboard.writeText(t);$("rp_share").textContent="Copied ✓";setTimeout(()=>$("rp_share").textContent="Share",2000)}}catch(e){}};
+$("rp_wa").onclick=()=>{let n=digits(rxcur.p.phone);if(n.length===10)n="91"+n;window.open("https://wa.me/"+n+"?text="+encodeURIComponent(rxText(rxcur.p,rxcur.x)),"_blank")};
+$("rp_edit").onclick=()=>{const p=rxcur.p,x=rxcur.x;pview=p.id;rxedit=x.id;fillBy(x.by);$("x_date").value=x.date||off(0);$("x_follow").value=x.follow||"";
+["diag","rx","notes","inv","treat"].forEach(k=>$("x_"+k).value=x[k]||"");$("x_meds").innerHTML="";(x.meds||[]).forEach(m=>addMed(m));if(!(x.meds||[]).length)addMed();
+$("xerr").textContent="";$("rpdlg").close();$("rxdlg").showModal()};
+const lm={clinic:"l_clinic",tag:"l_tag",n1:"l_n1",q1:"l_q1",m1:"l_m1",r1:"l_r1",n2:"l_n2",q2:"l_q2",m2:"l_m2",r2:"l_r2",bar:"l_bar",note:"l_note"};
+let sigTmp={};
+const sigNote=k=>$("l_"+k+"t").textContent=(k in sigTmp?sigTmp[k]:lh[k])?"Signature picture is set.":"No signature picture.";
+["s1","s2"].forEach((k,i)=>{const key="sig"+(i+1);$("l_"+k).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,320/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);sigTmp[key]=c.toDataURL("image/jpeg",0.85);$("l_"+k+"t").textContent="New signature picture chosen. Tap Save."};im.src=r.result};r.readAsDataURL(f)};
+$("l_x"+(i+1)).onclick=()=>{sigTmp[key]="";$("l_"+k+"t").textContent="Signature will be removed. Tap Save."}});
+$("rp_lh").onclick=()=>{sigTmp={};Object.keys(lm).forEach(k=>$(lm[k]).value=lh[k]||"");$("l_s1t").textContent=lh.sig1?"Signature picture is set.":"No signature picture.";$("l_s2t").textContent=lh.sig2?"Signature picture is set.":"No signature picture.";$("lhdlg").showModal()};
+$("lcancel").onclick=()=>$("lhdlg").close();
+$("lsave").onclick=()=>{Object.keys(lm).forEach(k=>lh[k]=$(lm[k]).value.trim());Object.assign(lh,sigTmp);sigTmp={};try{localStorage.setItem(LHK,JSON.stringify(lh))}catch(e){}$("lhdlg").close();if(rxcur)$("rxsheet").innerHTML=sheetHTML(rxcur.p,rxcur.x)};
+function renderR(){const q=$("rq").value.trim().toLowerCase();
+const all=[];pts.forEach(p=>(p.rx||[]).forEach(x=>all.push({p,x})));
+const key=o=>o.x.at||new Date((o.x.date||"2000-01-01")+"T12:00").getTime();
+const L=all.filter(({p,x})=>!q||[p.name,p.phone,p.uhid,x.diag,x.treat,x.rx,(x.meds||[]).map(m=>m.n).join(" ")].join(" ").toLowerCase().includes(q)).sort((a,b)=>key(b)-key(a));
+$("rlist").innerHTML=L.length?`<div class="mt" style="margin-bottom:8px">${L.length} prescription${L.length===1?"":"s"}</div>`+L.map(({p,x})=>{const ms=(x.meds||[]).map(m=>m.n);
+return `<div class="item" data-rp="${p.id}|${x.id}" style="cursor:pointer"><div class="top"><div><div class="nm">${esc(p.name)}</div><div class="mt">${[p.uhid?"UHID "+p.uhid:"",fdl(x.date)].filter(Boolean).map(esc).join(" · ")}</div></div><div class="mt" style="text-align:right">${esc(p.phone||"")}</div></div>${x.diag?`<div style="margin-top:6px"><b>Complaint:</b> ${esc(x.diag)}</div>`:""}${ms.length?`<div class="mt" style="margin-top:4px">℞ ${esc(ms.slice(0,3).join(", "))}${ms.length>3?" +"+(ms.length-3)+" more":""}</div>`:""}</div>`}).join(""):`<div class="empty">${all.length?"No prescriptions match.":"No prescriptions yet. Open a patient and tap Add Visit / Prescription, or tap + Rx."}</div>`}
+$("rq").oninput=render;
+$("rlist").onclick=e=>{const c=e.target.closest("[data-rp]");if(!c)return;const[pid,xid]=c.dataset.rp.split("|");pview=pid;openRx(pid,xid)};
+function openPick(){sync();if(!pts.length){tab="pts";render();return openP(null)}
+$("pk_sel").innerHTML=pts.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.id}">${esc(p.name)}${p.phone?" — "+esc(p.phone):""}</option>`).join("");$("pkdlg").showModal()}
+$("pk_cancel").onclick=()=>$("pkdlg").close();
+$("pk_go").onclick=()=>{pview=$("pk_sel").value;$("pkdlg").close();$("vrx").click()};
+showLock();
+render();
+</script>
+</body>
+</html>
